@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=45bf78a677560c0016d468bdffb6079e9664b09a48fbf6a87f6f2058fc993085 -->
+<!-- phil-dev source-sha256=7b094315280683f1f3df5dd64d92d6ecd00b22ef0da9bfad0ea6234ea0e4a5c8 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,23 @@
 Tous les changements notables de `phil/live-chat` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.1-alpha - 2026-12-22
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/helpdesk-bundle` 0.3, la version mineure qui sort avec lui, et aucune
+  plus ancienne.
+
+### Corrigé
+
+- Un clavardage inactif est fermé après le temps prévu autour d'un changement d'heure, quand l'horloge est dans un
+  fuseau qui en a un : l'écart était d'une heure.
+
+### Sécurité
+
+- Exige `phil/conversation-bundle` 0.2.2-alpha, son dernier correctif de sécurité ; les versions antérieures ne sont
+  plus acceptées.
 
 ## 0.1.0-alpha - 2026-12-18
 
@@ -46,4 +63,3 @@ Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://k
 ### Modifié
 
 - Exige `phil/conversation-bundle` 0.2, la version mineure publiée le 2026-12-16, et aucune plus ancienne.
-

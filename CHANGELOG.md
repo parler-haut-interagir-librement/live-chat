@@ -6,6 +6,21 @@ All notable changes to `phil/live-chat` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.1-alpha - 2026-12-22
+
+### Changed
+
+- The development requirements take `phil/helpdesk-bundle` 0.3, the minor version released with it, and no earlier one.
+
+### Fixed
+
+- An idle chat is closed after the time set around a change of time, when the clock runs in a timezone that has one: it
+  was an hour off.
+
+### Security
+
+- Requires `phil/conversation-bundle` 0.2.2-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.0-alpha - 2026-12-18
 
 ### Added
@@ -42,4 +57,3 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 ### Changed
 
 - Requires `phil/conversation-bundle` 0.2, the minor version published on 2026-12-16, and no earlier one.
-
