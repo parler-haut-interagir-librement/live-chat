@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=7b094315280683f1f3df5dd64d92d6ecd00b22ef0da9bfad0ea6234ea0e4a5c8 -->
+<!-- phil-dev source-sha256=91347ecc49b45a1f213c36ec5bef90f5aeb89dee107c84f1c2b7278ce1f3bdda -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,28 @@
 Tous les changements notables de `phil/live-chat` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.2-alpha - 2026-12-26
+
+### Modifié
+
+- `phil/conversation-bundle` 0.3 demande les blocages entre membres : installez `phil/user-blocks-bundle`, ou nommez votre
+  propre service. Voir
+  [sa configuration](https://github.com/parler-haut-interagir-librement/conversation-bundle/blob/main/doc/fr/configuration.md#user_blocks).
+- Les dépendances de développement nomment `phil/user-blocks` 0.1.
+
+### Corrigé
+
+- Un message dans un clavardage dont la demande avait été fermée du côté du service d'assistance était gardé, sans que
+  personne le lise. `visitorSay()` et `agentSay()` lèvent `ChatNotOpen` quand la conversation ne prend plus de messages,
+  et la réponse du visiteur ramène une demande ouverte à ses agents.
+
+### Sécurité
+
+- Refuse `phil/helpdesk-bundle` avant la 0.4.0-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
+- Exige `phil/conversation-bundle` 0.3.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus
+  acceptées.
 
 ## 0.1.1-alpha - 2026-12-22
 

@@ -24,16 +24,20 @@
         "ext-filter": "*",
         "ext-mbstring": "*",
         "ext-sodium": "*",
-        "phil/conversation-bundle": "^0.2.2@dev",
+        "phil/conversation-bundle": "^0.3@dev",
         "psr/clock": "^1.0",
         "psr/event-dispatcher": "^1.0",
         "symfony/uid": "^8.2"
     },
     "require-dev": {
         "doctrine/dbal": "^4.6",
-        "phil/helpdesk-bundle": "^0.3@dev",
+        "phil/helpdesk-bundle": "^0.4@dev",
+        "phil/user-blocks": "^0.1@dev",
         "phpunit/phpunit": "^13.4",
         "symfony/clock": "^8.2"
+    },
+    "conflict": {
+        "phil/helpdesk-bundle": "<0.4"
     },
     "suggest": {
         "phil/helpdesk-bundle": "To hand an offline chat to the help desk as a request, nothing copied"

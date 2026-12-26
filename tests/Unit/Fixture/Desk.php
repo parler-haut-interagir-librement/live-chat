@@ -7,16 +7,21 @@ namespace Phil\LiveChat\Tests\Unit\Fixture;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Schema\Schema;
+use Phil\ConversationBundle\Application\Contract\WritingGuard;
 use Phil\ConversationBundle\Application\ConversationLimits;
 use Phil\ConversationBundle\Application\Conversations;
 use Phil\ConversationBundle\Application\Reception;
 use Phil\ConversationBundle\Infrastructure\Doctrine\ConversationTables;
 use Phil\ConversationBundle\Infrastructure\Doctrine\DbalConversationRepository;
 use Phil\ConversationBundle\Infrastructure\Doctrine\DbalReceptionRepository;
+use Phil\ConversationBundle\Infrastructure\UserBlocks\UserBlocksInteractions;
 use Phil\LiveChat\Contract\LiveChatStoreInterface;
 use Phil\LiveChat\InMemoryLiveChatStore;
 use Phil\LiveChat\LiveChat;
 use Phil\LiveChat\LiveChatLimits;
+use Phil\UserBlocks\InMemoryUserBlocksStore;
+use Phil\UserBlocks\UserBlocks;
+use Psr\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Clock\MockClock;
 
 /**
@@ -41,14 +46,20 @@ final readonly class Desk
 
     public LiveChat $chat;
 
+    /**
+     * @param list<WritingGuard> $guards
+     */
     public function __construct(
         public LiveChatStoreInterface $store = new InMemoryLiveChatStore(),
         LiveChatLimits $limits = new LiveChatLimits(),
         bool $withMailer = true,
         ConversationLimits $conversationLimits = new ConversationLimits(),
         bool $withEvents = true,
+        ?Connection $connection = null,
+        ?EventDispatcherInterface $dispatcher = null,
+        array $guards = [],
     ) {
-        $this->connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        $this->connection = $connection ?? DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
 
         foreach (ConversationTables::configure(Schema::editor()->create())->toSql($this->connection->getDatabasePlatform()) as $sql) {
             $this->connection->executeStatement($sql);
@@ -61,10 +72,11 @@ final readonly class Desk
         $this->availability = new SwitchedAvailability();
         $this->conversations = new Conversations(
             new DbalConversationRepository($this->connection, new PlainSealer()),
-            new Reception(new DbalReceptionRepository($this->connection)),
+            new Reception(new DbalReceptionRepository($this->connection), new UserBlocksInteractions(new UserBlocks(new InMemoryUserBlocksStore(), $this->clock))),
             $this->clock,
-            null,
+            $dispatcher,
             $conversationLimits,
+            $guards,
         );
         $this->chat = new LiveChat(
             $this->conversations,
